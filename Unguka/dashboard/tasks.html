@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks - UNGUKA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="dashboard.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <div id="withdrawal-notifications" class="withdrawal-notifications-top"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark dashboard-nav">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold brand-logo" href="index.html">
+                <i class="fas fa-coins me-2 brand-icon"></i>
+                <span class="brand-text">UNGUKA</span>
+            </a>
+            <div class="d-flex align-items-center">
+                <div class="balance-display me-3 d-none d-md-block">
+                    <div class="balance-card">
+                        <i class="fas fa-wallet me-2"></i>
+                        <span class="balance-amount" id="user-balance">1,000 FRW</span>
+                    </div>
+                </div>
+                <a href="index.html" class="btn btn-outline-light btn-sm">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-3 col-xl-2 sidebar">
+                <div class="sidebar-content">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="tasks.html">
+                                <i class="fas fa-tasks me-2"></i>Tasks
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-9 col-xl-10 main-content">
+                <div class="page-header mb-4">
+                    <h4><i class="fas fa-tasks me-2"></i>Available Tasks</h4>
+                    <p class="text-muted">Complete tasks to earn money instantly</p>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="text-primary" id="available-tasks">12</h5>
+                                <p class="text-muted mb-0">Available Tasks</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="text-success" id="completed-tasks">1</h5>
+                                <p class="text-muted mb-0">Completed</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="text-warning" id="pending-tasks">0</h5>
+                                <p class="text-muted mb-0">Pending Review</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h5 class="text-info" id="total-earned">1,000 FRW</h5>
+                                <p class="text-muted mb-0">Total Earned</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card task-card">
+                            <div class="card-header d-flex justify-content-between">
+                                <h6 class="mb-0"><i class="fas fa-play-circle me-2"></i>Video Tasks</h6>
+                                <span class="badge bg-primary">8 Available</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="task-item mb-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">Watch Product Review</h6>
+                                            <small class="text-muted">Duration: 30 seconds</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-bold text-success">+350 FRW</div>
+                                            <button class="btn btn-sm btn-primary" onclick="startVideoTask(350)">Start</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="task-item mb-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">Watch Advertisement</h6>
+                                            <small class="text-muted">Duration: 15 seconds</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-bold text-success">+250 FRW</div>
+                                            <button class="btn btn-sm btn-primary" onclick="startVideoTask(250)">Start</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="task-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">Watch Tutorial Video</h6>
+                                            <small class="text-muted">Duration: 45 seconds</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-bold text-success">+500 FRW</div>
+                                            <button class="btn btn-sm btn-primary" onclick="startVideoTask(500)">Start</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="card task-card">
+                            <div class="card-header d-flex justify-content-between">
+                                <h6 class="mb-0"><i class="fas fa-thumbs-up me-2"></i>Social Tasks</h6>
+                                <span class="badge bg-success">4 Available</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="task-item mb-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">Like Facebook Page</h6>
+                                            <small class="text-muted">Follow instructions</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-bold text-success">+200 FRW</div>
+                                            <button class="btn btn-sm btn-success" onclick="startSocialTask(200)">Start</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="task-item mb-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">Share Instagram Post</h6>
+                                            <small class="text-muted">Share to your story</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-bold text-success">+300 FRW</div>
+                                            <button class="btn btn-sm btn-success" onclick="startSocialTask(300)">Start</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="task-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">Follow Twitter Account</h6>
+                                            <small class="text-muted">Follow and retweet</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-bold text-success">+150 FRW</div>
+                                            <button class="btn btn-sm btn-success" onclick="startSocialTask(150)">Start</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 mb-4">
+                        <div class="card task-card">
+                            <div class="card-header d-flex justify-content-between">
+                                <h6 class="mb-0"><i class="fas fa-clipboard-list me-2"></i>Surveys</h6>
+                                <span class="badge bg-warning">Premium</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="task-item mb-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">Product Feedback Survey</h6>
+                                            <small class="text-muted">5 minutes</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-bold text-success">+800 FRW</div>
+                                            <button class="btn btn-sm btn-warning" onclick="startSurveyTask(800)">Start</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="task-item mb-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">Market Research</h6>
+                                            <small class="text-muted">3 minutes</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-bold text-success">+600 FRW</div>
+                                            <button class="btn btn-sm btn-warning" onclick="startSurveyTask(600)">Start</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="task-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <h6 class="mb-1">App Review Survey</h6>
+                                            <small class="text-muted">2 minutes</small>
+                                        </div>
+                                        <div class="text-end">
+                                            <div class="fw-bold text-success">+1,000 FRW</div>
+                                            <button class="btn btn-sm btn-warning" onclick="startSurveyTask(1000)">Start</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                window.location.href = '../auth/login.html';
+                return;
+            }
+            
+            // Update displays
+            document.getElementById('user-balance').textContent = currentUser.balance.toLocaleString() + ' FRW';
+            document.getElementById('completed-tasks').textContent = currentUser.tasksCompleted || 0;
+            document.getElementById('total-earned').textContent = (currentUser.totalEarned || 0).toLocaleString() + ' FRW';
+        });
+        
+        function startVideoTask(amount) {
+            alert('Starting video task... Please watch the full video to earn ' + amount + ' FRW');
+            
+            setTimeout(() => {
+                completeTask('video', 'Video task completed', amount);
+            }, 3000);
+        }
+        
+        function startSocialTask(amount) {
+            alert('Starting social task... Please complete the social media action to earn ' + amount + ' FRW');
+            
+            setTimeout(() => {
+                completeTask('social', 'Social media task completed', amount);
+            }, 2000);
+        }
+        
+        function startSurveyTask(amount) {
+            alert('Starting survey... Please answer all questions to earn ' + amount + ' FRW');
+            
+            setTimeout(() => {
+                completeTask('survey', 'Survey completed', amount);
+            }, 4000);
+        }
+        
+        function completeTask(type, description, amount) {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            // Update user data
+            currentUser.balance += amount;
+            currentUser.totalEarned += amount;
+            currentUser.todayEarnings += amount;
+            currentUser.tasksCompleted += 1;
+            
+            // Add activity
+            if (!currentUser.activities) currentUser.activities = [];
+            currentUser.activities.unshift({
+                type: type,
+                description: description,
+                amount: amount,
+                timestamp: new Date().toISOString()
+            });
+            
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            alert(`Task completed! You earned ${amount.toLocaleString()} FRW.`);
+            
+            // Update displays
+            document.getElementById('user-balance').textContent = currentUser.balance.toLocaleString() + ' FRW';
+            document.getElementById('completed-tasks').textContent = currentUser.tasksCompleted;
+            document.getElementById('total-earned').textContent = currentUser.totalEarned.toLocaleString() + ' FRW';
+        }
+    </script>
+</body>
+</html>

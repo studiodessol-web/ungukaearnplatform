@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earnings Report - UNGUKA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="dashboard.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <div id="withdrawal-notifications" class="withdrawal-notifications-top"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark dashboard-nav">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold brand-logo" href="index.html">
+                <i class="fas fa-coins me-2 brand-icon"></i>
+                <span class="brand-text">UNGUKA</span>
+            </a>
+            <div class="d-flex align-items-center">
+                <div class="balance-display me-3 d-none d-md-block">
+                    <div class="balance-card">
+                        <i class="fas fa-wallet me-2"></i>
+                        <span class="balance-amount" id="user-balance">1,000 FRW</span>
+                    </div>
+                </div>
+                <a href="index.html" class="btn btn-outline-light btn-sm">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-3 col-xl-2 sidebar">
+                <div class="sidebar-content">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="earnings.html">
+                                <i class="fas fa-chart-line me-2"></i>Earnings
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="wallet.html">
+                                <i class="fas fa-wallet me-2"></i>Wallet
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-9 col-xl-10 main-content">
+                <div class="page-header mb-4">
+                    <h4><i class="fas fa-chart-line me-2"></i>Earnings Report</h4>
+                    <p class="text-muted">Track your earnings and performance</p>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card earnings-card">
+                            <div class="card-body text-center">
+                                <div class="earnings-icon mb-2">
+                                    <i class="fas fa-coins text-warning"></i>
+                                </div>
+                                <h4 id="total-earnings">1,000 FRW</h4>
+                                <p class="text-muted mb-0">Total Earnings</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card earnings-card">
+                            <div class="card-body text-center">
+                                <div class="earnings-icon mb-2">
+                                    <i class="fas fa-calendar-day text-success"></i>
+                                </div>
+                                <h4 id="today-earnings">1,000 FRW</h4>
+                                <p class="text-muted mb-0">Today</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card earnings-card">
+                            <div class="card-body text-center">
+                                <div class="earnings-icon mb-2">
+                                    <i class="fas fa-calendar-week text-primary"></i>
+                                </div>
+                                <h4 id="week-earnings">1,000 FRW</h4>
+                                <p class="text-muted mb-0">This Week</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card earnings-card">
+                            <div class="card-body text-center">
+                                <div class="earnings-icon mb-2">
+                                    <i class="fas fa-tasks text-info"></i>
+                                </div>
+                                <h4 id="total-tasks">1</h4>
+                                <p class="text-muted mb-0">Tasks Done</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Earnings Breakdown</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="earnings-breakdown">
+                                    <div class="breakdown-item">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-play-circle text-primary me-2"></i>
+                                                <span>Video Tasks</span>
+                                            </div>
+                                            <span class="fw-bold" id="video-earnings">0 FRW</span>
+                                        </div>
+                                        <div class="progress mb-3" style="height: 8px;">
+                                            <div class="progress-bar bg-primary" id="video-progress" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-thumbs-up text-success me-2"></i>
+                                                <span>Social Tasks</span>
+                                            </div>
+                                            <span class="fw-bold" id="social-earnings">0 FRW</span>
+                                        </div>
+                                        <div class="progress mb-3" style="height: 8px;">
+                                            <div class="progress-bar bg-success" id="social-progress" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-clipboard-list text-warning me-2"></i>
+                                                <span>Surveys</span>
+                                            </div>
+                                            <span class="fw-bold" id="survey-earnings">0 FRW</span>
+                                        </div>
+                                        <div class="progress mb-3" style="height: 8px;">
+                                            <div class="progress-bar bg-warning" id="survey-progress" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <div class="d-flex align-items-center">
+                                                <i class="fas fa-gift text-info me-2"></i>
+                                                <span>Bonuses</span>
+                                            </div>
+                                            <span class="fw-bold" id="bonus-earnings">1,000 FRW</span>
+                                        </div>
+                                        <div class="progress mb-3" style="height: 8px;">
+                                            <div class="progress-bar bg-info" id="bonus-progress" style="width: 100%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Recent Earnings</h6>
+                            </div>
+                            <div class="card-body">
+                                <div id="recent-earnings">
+                                    <!-- Recent earnings will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                window.location.href = '../auth/login.html';
+                return;
+            }
+            
+            // Update balance
+            document.getElementById('user-balance').textContent = currentUser.balance.toLocaleString() + ' FRW';
+            
+            // Calculate earnings breakdown
+            calculateEarningsBreakdown();
+            loadRecentEarnings();
+        });
+        
+        function calculateEarningsBreakdown() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            let totalEarnings = 0;
+            let todayEarnings = 0;
+            let weekEarnings = 0;
+            let videoEarnings = 0;
+            let socialEarnings = 0;
+            let surveyEarnings = 0;
+            let bonusEarnings = 0;
+            
+            const today = new Date();
+            const weekAgo = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
+            
+            if (currentUser.activities) {
+                currentUser.activities.forEach(activity => {
+                    if (activity.amount > 0) {
+                        totalEarnings += activity.amount;
+                        
+                        const activityDate = new Date(activity.timestamp);
+                        if (activityDate.toDateString() === today.toDateString()) {
+                            todayEarnings += activity.amount;
+                        }
+                        if (activityDate >= weekAgo) {
+                            weekEarnings += activity.amount;
+                        }
+                        
+                        // Breakdown by type
+                        switch(activity.type) {
+                            case 'video': videoEarnings += activity.amount; break;
+                            case 'social': socialEarnings += activity.amount; break;
+                            case 'survey': surveyEarnings += activity.amount; break;
+                            case 'bonus': bonusEarnings += activity.amount; break;
+                        }
+                    }
+                });
+            }
+            
+            // Update displays
+            document.getElementById('total-earnings').textContent = totalEarnings.toLocaleString() + ' FRW';
+            document.getElementById('today-earnings').textContent = todayEarnings.toLocaleString() + ' FRW';
+            document.getElementById('week-earnings').textContent = weekEarnings.toLocaleString() + ' FRW';
+            document.getElementById('total-tasks').textContent = currentUser.tasksCompleted || 0;
+            
+            // Update breakdown
+            document.getElementById('video-earnings').textContent = videoEarnings.toLocaleString() + ' FRW';
+            document.getElementById('social-earnings').textContent = socialEarnings.toLocaleString() + ' FRW';
+            document.getElementById('survey-earnings').textContent = surveyEarnings.toLocaleString() + ' FRW';
+            document.getElementById('bonus-earnings').textContent = bonusEarnings.toLocaleString() + ' FRW';
+            
+            // Update progress bars
+            if (totalEarnings > 0) {
+                document.getElementById('video-progress').style.width = (videoEarnings / totalEarnings * 100) + '%';
+                document.getElementById('social-progress').style.width = (socialEarnings / totalEarnings * 100) + '%';
+                document.getElementById('survey-progress').style.width = (surveyEarnings / totalEarnings * 100) + '%';
+                document.getElementById('bonus-progress').style.width = (bonusEarnings / totalEarnings * 100) + '%';
+            }
+        }
+        
+        function loadRecentEarnings() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const recentEarnings = document.getElementById('recent-earnings');
+            
+            if (currentUser.activities) {
+                const earningActivities = currentUser.activities.filter(activity => activity.amount > 0).slice(0, 5);
+                
+                if (earningActivities.length > 0) {
+                    recentEarnings.innerHTML = '';
+                    earningActivities.forEach(activity => {
+                        const timeAgo = getTimeAgo(activity.timestamp);
+                        const earningItem = document.createElement('div');
+                        earningItem.className = 'earning-item d-flex justify-content-between align-items-center mb-2';
+                        earningItem.innerHTML = `
+                            <div>
+                                <div class="fw-bold">${activity.description}</div>
+                                <small class="text-muted">${timeAgo}</small>
+                            </div>
+                            <div class="fw-bold text-success">+${activity.amount.toLocaleString()} FRW</div>
+                        `;
+                        recentEarnings.appendChild(earningItem);
+                    });
+                } else {
+                    recentEarnings.innerHTML = '<p class="text-muted text-center">No earnings yet</p>';
+                }
+            } else {
+                recentEarnings.innerHTML = '<p class="text-muted text-center">No earnings yet</p>';
+            }
+        }
+    </script>
+</body>
+</html>

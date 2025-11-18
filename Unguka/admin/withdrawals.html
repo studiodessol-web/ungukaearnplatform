@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdrawals - UNGUKA Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="admin.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <nav class="navbar navbar-expand-lg navbar-dark admin-nav">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="dashboard.php">
+                <i class="fas fa-shield-alt me-2"></i>UNGUKA Admin
+            </a>
+            <div class="d-flex align-items-center">
+                <a href="dashboard.php" class="btn btn-outline-light btn-sm me-2">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                </a>
+                <div class="dropdown">
+                    <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-shield me-1"></i><span class="admin-name">Admin</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="adminLogout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-2 sidebar">
+                <div class="sidebar-content">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.php">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="users.html">
+                                <i class="fas fa-users me-2"></i>Users
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="tasks.html">
+                                <i class="fas fa-tasks me-2"></i>Tasks
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="withdrawals.html">
+                                <i class="fas fa-money-bill-wave me-2"></i>Withdrawals
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="analytics.html">
+                                <i class="fas fa-chart-bar me-2"></i>Analytics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-10 main-content">
+                <div class="page-header mb-4">
+                    <h4>Withdrawal Management</h4>
+                    <p class="text-muted">Monitor and approve withdrawal requests</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">All Withdrawals</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Amount</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="withdrawals-table-body">
+                                    <!-- Withdrawals will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadWithdrawals();
+        });
+        
+        function loadWithdrawals() {
+            const users = getAllUsers();
+            const withdrawals = [];
+            
+            users.forEach(user => {
+                if (user.activities) {
+                    user.activities.forEach(activity => {
+                        if (activity.type === 'withdrawal') {
+                            withdrawals.push({
+                                ...activity,
+                                userName: user.name,
+                                userId: user.id
+                            });
+                        }
+                    });
+                }
+            });
+            
+            const tableBody = document.getElementById('withdrawals-table-body');
+            
+            if (withdrawals.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="5" class="text-center text-muted">No withdrawals found</td></tr>';
+                return;
+            }
+            
+            withdrawals.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            tableBody.innerHTML = withdrawals.map(withdrawal => `
+                <tr>
+                    <td>
+                        <div class="fw-bold">${withdrawal.userName}</div>
+                        <small class="text-muted">${withdrawal.userId}</small>
+                    </td>
+                    <td><span class="fw-bold text-danger">${Math.abs(withdrawal.amount).toLocaleString()} FRW</span></td>
+                    <td>${new Date(withdrawal.timestamp).toLocaleDateString()}</td>
+                    <td><span class="badge bg-warning">Pending</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-success action-btn" onclick="approveWithdrawal('${withdrawal.userId}')">
+                            <i class="fas fa-check"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger action-btn" onclick="rejectWithdrawal('${withdrawal.userId}')">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+    </script>
+</body>
+</html>

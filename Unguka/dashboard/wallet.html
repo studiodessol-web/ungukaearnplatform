@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet - UNGUKA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="dashboard.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <div id="withdrawal-notifications" class="withdrawal-notifications-top"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark dashboard-nav">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold brand-logo" href="index.html">
+                <i class="fas fa-coins me-2 brand-icon"></i>
+                <span class="brand-text">UNGUKA</span>
+            </a>
+            <div class="d-flex align-items-center">
+                <div class="balance-display me-3 d-none d-md-block">
+                    <div class="balance-card">
+                        <i class="fas fa-wallet me-2"></i>
+                        <span class="balance-amount" id="user-balance">1,000 FRW</span>
+                    </div>
+                </div>
+                <a href="index.html" class="btn btn-outline-light btn-sm">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-3 col-xl-2 sidebar">
+                <div class="sidebar-content">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="wallet.html">
+                                <i class="fas fa-wallet me-2"></i>Wallet
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="earnings.html">
+                                <i class="fas fa-chart-line me-2"></i>Earnings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-9 col-xl-10 main-content">
+                <div class="page-header mb-4">
+                    <h4><i class="fas fa-wallet me-2"></i>My Wallet</h4>
+                    <p class="text-muted">Manage your balance and withdrawal methods</p>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <div class="card wallet-card">
+                            <div class="card-body text-center">
+                                <div class="wallet-icon mb-3">
+                                    <i class="fas fa-wallet"></i>
+                                </div>
+                                <h3 class="text-success" id="wallet-balance">1,000 FRW</h3>
+                                <p class="text-muted">Available Balance</p>
+                                <button class="btn btn-success btn-sm" onclick="quickWithdraw()">
+                                    <i class="fas fa-money-bill-wave me-1"></i>Withdraw Now
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <div class="wallet-icon mb-3 text-primary">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3 class="text-primary" id="total-earned">1,000 FRW</h3>
+                                <p class="text-muted">Total Earned</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-body text-center">
+                                <div class="wallet-icon mb-3 text-warning">
+                                    <i class="fas fa-calendar-day"></i>
+                                </div>
+                                <h3 class="text-warning" id="today-earned">1,000 FRW</h3>
+                                <p class="text-muted">Today's Earnings</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Withdrawal Methods</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="withdrawal-method active mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="method-icon me-3">
+                                            <i class="fas fa-mobile-alt"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">Mobile Money</h6>
+                                            <small class="text-muted">MTN, Airtel - Instant transfer</small>
+                                        </div>
+                                        <div class="method-status">
+                                            <span class="badge bg-success">Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="withdrawal-method mb-3">
+                                    <div class="d-flex align-items-center">
+                                        <div class="method-icon me-3">
+                                            <i class="fas fa-university"></i>
+                                        </div>
+                                        <div class="flex-grow-1">
+                                            <h6 class="mb-1">Bank Transfer</h6>
+                                            <small class="text-muted">1-3 business days</small>
+                                        </div>
+                                        <div class="method-status">
+                                            <button class="btn btn-outline-primary btn-sm">Setup</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Recent Transactions</h6>
+                            </div>
+                            <div class="card-body">
+                                <div id="transaction-list">
+                                    <!-- Transactions will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Withdraw Modal -->
+    <div class="modal fade" id="withdrawModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Withdraw Funds</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="withdrawForm">
+                        <div class="mb-3">
+                            <label class="form-label">Amount (FRW)</label>
+                            <input type="number" class="form-control" min="5000" placeholder="Enter amount" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mobile Money Number</label>
+                            <input type="tel" class="form-control" placeholder="078XXXXXXX" required>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="fas fa-paper-plane me-1"></i>Request Withdrawal
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                window.location.href = '../auth/login.html';
+                return;
+            }
+            
+            // Update wallet data
+            document.getElementById('user-balance').textContent = currentUser.balance.toLocaleString() + ' FRW';
+            document.getElementById('wallet-balance').textContent = currentUser.balance.toLocaleString() + ' FRW';
+            document.getElementById('total-earned').textContent = (currentUser.totalEarned || 0).toLocaleString() + ' FRW';
+            document.getElementById('today-earned').textContent = (currentUser.todayEarnings || 0).toLocaleString() + ' FRW';
+            
+            // Load transactions
+            loadTransactions();
+            
+            // Withdrawal form
+            document.getElementById('withdrawForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const amount = parseInt(this.querySelector('input[type="number"]').value);
+                const phone = this.querySelector('input[type="tel"]').value;
+                
+                if (amount > currentUser.balance) {
+                    alert('Insufficient balance');
+                    return;
+                }
+                
+                if (amount < 5000) {
+                    alert('Minimum withdrawal is 5,000 FRW');
+                    return;
+                }
+                
+                // Process withdrawal
+                currentUser.balance -= amount;
+                if (!currentUser.activities) currentUser.activities = [];
+                currentUser.activities.unshift({
+                    type: 'withdrawal',
+                    description: 'Mobile Money withdrawal',
+                    amount: -amount,
+                    timestamp: new Date().toISOString()
+                });
+                
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                alert(`Withdrawal of ${amount.toLocaleString()} FRW requested successfully!`);
+                location.reload();
+            });
+        });
+        
+        function loadTransactions() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const transactionList = document.getElementById('transaction-list');
+            
+            if (currentUser.activities && currentUser.activities.length > 0) {
+                transactionList.innerHTML = '';
+                currentUser.activities.slice(0, 5).forEach(activity => {
+                    const timeAgo = getTimeAgo(activity.timestamp);
+                    const iconClass = activity.amount > 0 ? 'fas fa-plus text-success' : 'fas fa-minus text-danger';
+                    
+                    const transactionItem = document.createElement('div');
+                    transactionItem.className = 'transaction-item d-flex justify-content-between align-items-center mb-2';
+                    transactionItem.innerHTML = `
+                        <div class="d-flex align-items-center">
+                            <i class="${iconClass} me-2"></i>
+                            <div>
+                                <div class="fw-bold">${activity.description}</div>
+                                <small class="text-muted">${timeAgo}</small>
+                            </div>
+                        </div>
+                        <div class="fw-bold ${activity.amount > 0 ? 'text-success' : 'text-danger'}">
+                            ${activity.amount > 0 ? '+' : ''}${activity.amount.toLocaleString()} FRW
+                        </div>
+                    `;
+                    transactionList.appendChild(transactionItem);
+                });
+            } else {
+                transactionList.innerHTML = '<p class="text-muted text-center">No transactions yet</p>';
+            }
+        }
+        
+        function quickWithdraw() {
+            const modal = new bootstrap.Modal(document.getElementById('withdrawModal'));
+            modal.show();
+        }
+    </script>
+</body>
+</html>

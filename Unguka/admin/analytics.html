@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - UNGUKA Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="admin.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <nav class="navbar navbar-expand-lg navbar-dark admin-nav">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="dashboard.php">
+                <i class="fas fa-shield-alt me-2"></i>UNGUKA Admin
+            </a>
+            <div class="d-flex align-items-center">
+                <a href="dashboard.php" class="btn btn-outline-light btn-sm me-2">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                </a>
+                <div class="dropdown">
+                    <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-shield me-1"></i><span class="admin-name">Admin</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="adminLogout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-2 sidebar">
+                <div class="sidebar-content">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.php">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="users.html">
+                                <i class="fas fa-users me-2"></i>Users
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="tasks.html">
+                                <i class="fas fa-tasks me-2"></i>Tasks
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="withdrawals.html">
+                                <i class="fas fa-money-bill-wave me-2"></i>Withdrawals
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="analytics.html">
+                                <i class="fas fa-chart-bar me-2"></i>Analytics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-10 main-content">
+                <div class="page-header mb-4">
+                    <h4>Platform Analytics</h4>
+                    <p class="text-muted">Platform performance and user insights</p>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">User Growth</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="text-center">
+                                    <h3 id="total-users-analytics">0</h3>
+                                    <p class="text-muted">Total Users</p>
+                                    <div class="progress mb-2">
+                                        <div class="progress-bar bg-success" style="width: 75%"></div>
+                                    </div>
+                                    <small class="text-success">+15% this month</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0">Revenue Analytics</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="text-center">
+                                    <h3 id="total-revenue-analytics">0 FRW</h3>
+                                    <p class="text-muted">Total Revenue</p>
+                                    <div class="progress mb-2">
+                                        <div class="progress-bar bg-warning" style="width: 60%"></div>
+                                    </div>
+                                    <small class="text-warning">+8% this month</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">Activity Summary</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 text-center">
+                                <h4 id="video-tasks">0</h4>
+                                <p class="text-muted">Video Tasks</p>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <h4 id="social-tasks">0</h4>
+                                <p class="text-muted">Social Tasks</p>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <h4 id="survey-tasks">0</h4>
+                                <p class="text-muted">Survey Tasks</p>
+                            </div>
+                            <div class="col-md-3 text-center">
+                                <h4 id="total-withdrawals">0</h4>
+                                <p class="text-muted">Withdrawals</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAnalytics();
+        });
+        
+        function loadAnalytics() {
+            const users = getAllUsers();
+            let videoTasks = 0, socialTasks = 0, surveyTasks = 0, withdrawals = 0;
+            let totalRevenue = 0;
+            
+            users.forEach(user => {
+                totalRevenue += (user.totalEarned || 0);
+                if (user.activities) {
+                    user.activities.forEach(activity => {
+                        if (activity.type === 'video') videoTasks++;
+                        if (activity.type === 'social') socialTasks++;
+                        if (activity.type === 'survey') surveyTasks++;
+                        if (activity.type === 'withdrawal') withdrawals++;
+                    });
+                }
+            });
+            
+            document.getElementById('total-users-analytics').textContent = users.length;
+            document.getElementById('total-revenue-analytics').textContent = totalRevenue.toLocaleString() + ' FRW';
+            document.getElementById('video-tasks').textContent = videoTasks;
+            document.getElementById('social-tasks').textContent = socialTasks;
+            document.getElementById('survey-tasks').textContent = surveyTasks;
+            document.getElementById('total-withdrawals').textContent = withdrawals;
+        }
+    </script>
+</body>
+</html>

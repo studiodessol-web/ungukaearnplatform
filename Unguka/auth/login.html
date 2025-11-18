@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Login - UNGUKA | Access Your Account</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand fw-bold" href="../index.html">
+                <i class="fas fa-coins me-2"></i>UNGUKA
+            </a>
+            <div class="d-flex align-items-center">
+                <a href="register.html" class="btn btn-warning btn-sm">
+                    <i class="fas fa-user-plus me-1"></i>Register
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Section -->
+    <section class="auth-section">
+        <div class="container-fluid">
+            <div class="row min-vh-100">
+                <!-- Left Side - Form -->
+                <div class="col-lg-6 d-flex align-items-center justify-content-center">
+                    <div class="auth-form-container">
+                        <div class="text-center mb-4">
+                            <div class="auth-logo mb-3">
+                                <i class="fas fa-coins text-warning"></i>
+                            </div>
+                            <h2 class="fw-bold text-primary">Welcome Back!</h2>
+                            <p class="text-muted">Login to continue earning money with UNGUKA</p>
+                        </div>
+
+                        <form id="loginForm" class="auth-form">
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="loginEmail" placeholder="Email Address" required>
+                                <label for="loginEmail"><i class="fas fa-envelope me-2"></i>Email Address</label>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <input type="password" class="form-control" id="loginPassword" placeholder="Password" required>
+                                <label for="loginPassword"><i class="fas fa-lock me-2"></i>Password</label>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">
+                                        Remember me
+                                    </label>
+                                </div>
+                                <a href="#" class="text-primary" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">
+                                    Forgot Password?
+                                </a>
+                            </div>
+
+                            <button type="submit" class="btn btn-warning btn-lg w-100 mb-3">
+                                <i class="fas fa-sign-in-alt me-2"></i>Login to Dashboard
+                            </button>
+
+                            <div class="text-center">
+                                <p class="text-muted">Don't have an account? 
+                                    <a href="register.html" class="text-primary fw-bold">Register for free</a>
+                                </p>
+                            </div>
+                        </form>
+
+                        <!-- Quick Stats -->
+                        <div class="quick-stats mt-4">
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <div class="quick-stat">
+                                        <div class="stat-icon">
+                                            <i class="fas fa-play-circle text-danger"></i>
+                                        </div>
+                                        <small>Watch Videos</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="quick-stat">
+                                        <div class="stat-icon">
+                                            <i class="fas fa-thumbs-up text-primary"></i>
+                                        </div>
+                                        <small>Social Tasks</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="quick-stat">
+                                        <div class="stat-icon">
+                                            <i class="fas fa-users text-warning"></i>
+                                        </div>
+                                        <small>Referrals</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side - Live Activity -->
+                <div class="col-lg-6 auth-benefits">
+                    <div class="benefits-content">
+                        <h3 class="text-white mb-4">Live User Activity</h3>
+                        
+                        <div class="live-activity">
+                            <div class="activity-item">
+                                <img src="https://ui-avatars.com/api/?name=Marie+K&background=198754&color=fff" alt="Marie K" class="activity-avatar">
+                                <div class="activity-info">
+                                    <strong>Marie K.</strong> just earned <span class="text-warning">3,250 FRW</span>
+                                    <small class="d-block text-light opacity-75">2 minutes ago</small>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <img src="https://ui-avatars.com/api/?name=Jean+P&background=0d6efd&color=fff" alt="Jean P" class="activity-avatar">
+                                <div class="activity-info">
+                                    <strong>Jean P.</strong> withdrew <span class="text-warning">45,600 FRW</span>
+                                    <small class="d-block text-light opacity-75">5 minutes ago</small>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <img src="https://ui-avatars.com/api/?name=Grace+M&background=dc3545&color=fff" alt="Grace M" class="activity-avatar">
+                                <div class="activity-info">
+                                    <strong>Grace M.</strong> earned <span class="text-warning">7,800 FRW</span>
+                                    <small class="d-block text-light opacity-75">8 minutes ago</small>
+                                </div>
+                            </div>
+
+                            <div class="activity-item">
+                                <img src="https://ui-avatars.com/api/?name=Paul+R&background=6f42c1&color=fff" alt="Paul R" class="activity-avatar">
+                                <div class="activity-info">
+                                    <strong>Paul R.</strong> just earned <span class="text-warning">2,150 FRW</span>
+                                    <small class="d-block text-light opacity-75">12 minutes ago</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="earning-methods mt-4">
+                            <h5 class="text-white mb-3">Start Earning Today:</h5>
+                            <div class="method-list">
+                                <div class="method-item">
+                                    <i class="fas fa-play-circle text-danger me-2"></i>
+                                    <span>Watch videos - Up to 1,500 FRW/day</span>
+                                </div>
+                                <div class="method-item">
+                                    <i class="fas fa-thumbs-up text-primary me-2"></i>
+                                    <span>Social media tasks - Up to 2,500 FRW/day</span>
+                                </div>
+                                <div class="method-item">
+                                    <i class="fas fa-users text-warning me-2"></i>
+                                    <span>Refer friends - Unlimited earning</span>
+                                </div>
+                                <div class="method-item">
+                                    <i class="fas fa-tasks text-info me-2"></i>
+                                    <span>Complete surveys - Up to 5,000 FRW/day</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stats-box mt-4">
+                            <div class="row text-center">
+                                <div class="col-6">
+                                    <div class="stat-number">2,847</div>
+                                    <div class="stat-label">Online Now</div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat-number">63M FRW</div>
+                                    <div class="stat-label">Paid Today</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Reset Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="forgotPasswordForm">
+                        <div class="form-floating mb-3">
+                            <input type="email" class="form-control" id="resetEmail" placeholder="Email Address" required>
+                            <label for="resetEmail">Enter your email address</label>
+                        </div>
+                        <p class="text-muted small">We'll send you a link to reset your password.</p>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" form="forgotPasswordForm" class="btn btn-primary">Send Reset Link</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Auth JS -->
+    <script src="auth.js"></script>
+    <script>
+        // Check if already logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('unguka_logged_in');
+            if (isLoggedIn === 'true') {
+                window.location.href = '../dashboard/index.html';
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Register - UNGUKA | Start Earning Today</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="../assets/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid px-3">
+            <a class="navbar-brand fw-bold" href="../index.html">
+                <i class="fas fa-coins me-2"></i>UNGUKA
+            </a>
+            <div class="d-flex align-items-center">
+                <a href="login.html" class="btn btn-outline-light btn-sm">
+                    <i class="fas fa-sign-in-alt me-1"></i>Login
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Register Section -->
+    <section class="auth-section">
+        <div class="container-fluid">
+            <div class="row min-vh-100">
+                <!-- Left Side - Form -->
+                <div class="col-lg-6 d-flex align-items-center justify-content-center">
+                    <div class="auth-form-container">
+                        <div class="text-center mb-4">
+                            <div class="auth-logo mb-3">
+                                <i class="fas fa-coins text-warning"></i>
+                            </div>
+                            <h2 class="fw-bold text-primary">Join UNGUKA</h2>
+                            <p class="text-muted">Start earning money online today - it's completely free!</p>
+                        </div>
+
+                        <form id="registerForm" class="auth-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="firstName" placeholder="First Name" required>
+                                        <label for="firstName"><i class="fas fa-user me-2"></i>First Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control" id="lastName" placeholder="Last Name" required>
+                                        <label for="lastName"><i class="fas fa-user me-2"></i>Last Name</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control" id="email" placeholder="Email Address" required>
+                                <label for="email"><i class="fas fa-envelope me-2"></i>Email Address</label>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <input type="tel" class="form-control" id="phone" placeholder="Phone Number" required>
+                                <label for="phone"><i class="fas fa-phone me-2"></i>Phone Number</label>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <select class="form-select" id="country" required>
+                                    <option value="">Select Country</option>
+                                    <option value="RW" selected>Rwanda</option>
+                                    <option value="UG">Uganda</option>
+                                    <option value="KE">Kenya</option>
+                                    <option value="TZ">Tanzania</option>
+                                    <option value="BI">Burundi</option>
+                                </select>
+                                <label for="country"><i class="fas fa-globe me-2"></i>Country</label>
+                            </div>
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="password" class="form-control" id="password" placeholder="Password" required>
+                                        <label for="password"><i class="fas fa-lock me-2"></i>Password</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-floating">
+                                        <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm Password" required>
+                                        <label for="confirmPassword"><i class="fas fa-lock me-2"></i>Confirm Password</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label" for="terms">
+                                    I agree to the <a href="#" class="text-primary">Terms of Service</a> and <a href="#" class="text-primary">Privacy Policy</a>
+                                </label>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="newsletter">
+                                <label class="form-check-label" for="newsletter">
+                                    Send me earning tips and platform updates via email
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-warning btn-lg w-100 mb-3">
+                                <i class="fas fa-rocket me-2"></i>Create Account & Start Earning
+                            </button>
+
+                            <div class="text-center">
+                                <p class="text-muted">Already have an account? 
+                                    <a href="login.html" class="text-primary fw-bold">Login here</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Right Side - Benefits -->
+                <div class="col-lg-6 auth-benefits">
+                    <div class="benefits-content">
+                        <h3 class="text-white mb-4">Why Join UNGUKA?</h3>
+                        
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="benefit-text">
+                                <h5>Instant Earnings</h5>
+                                <p>Start earning money immediately after registration. No waiting period!</p>
+                            </div>
+                        </div>
+
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="benefit-text">
+                                <h5>Mobile Money Withdrawals</h5>
+                                <p>Withdraw directly to your MTN/Airtel Mobile Money. Minimum 2,500 FRW only.</p>
+                            </div>
+                        </div>
+
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="benefit-text">
+                                <h5>Referral Bonuses</h5>
+                                <p>Earn 20% commission from every friend you refer. Unlimited earning potential!</p>
+                            </div>
+                        </div>
+
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="benefit-text">
+                                <h5>100% Secure</h5>
+                                <p>Your data is protected with bank-level security. Trusted by 8,500+ users.</p>
+                            </div>
+                        </div>
+
+                        <div class="stats-box mt-4">
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <div class="stat-number">63M+</div>
+                                    <div class="stat-label">FRW Paid</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat-number">8,500+</div>
+                                    <div class="stat-label">Users</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="stat-number">4.9★</div>
+                                    <div class="stat-label">Rating</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Auth JS -->
+    <script src="auth.js"></script>
+    <script>
+        // Check if already logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            const isLoggedIn = localStorage.getItem('unguka_logged_in');
+            if (isLoggedIn === 'true') {
+                window.location.href = '../dashboard/index.html';
+            }
+        });
+    </script>
+</body>
+</html>

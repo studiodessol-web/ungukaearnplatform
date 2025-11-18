@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History - UNGUKA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="dashboard.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <div id="withdrawal-notifications" class="withdrawal-notifications-top"></div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark dashboard-nav">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold brand-logo" href="index.html">
+                <i class="fas fa-coins me-2 brand-icon"></i>
+                <span class="brand-text">UNGUKA</span>
+            </a>
+            <div class="d-flex align-items-center">
+                <div class="balance-display me-3 d-none d-md-block">
+                    <div class="balance-card">
+                        <i class="fas fa-wallet me-2"></i>
+                        <span class="balance-amount" id="user-balance">1,000 FRW</span>
+                    </div>
+                </div>
+                <a href="index.html" class="btn btn-outline-light btn-sm">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-3 col-xl-2 sidebar">
+                <div class="sidebar-content">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="history.html">
+                                <i class="fas fa-history me-2"></i>History
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-9 col-xl-10 main-content">
+                <div class="page-header mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4><i class="fas fa-history me-2"></i>Transaction History</h4>
+                            <p class="text-muted">View all your earnings and withdrawals</p>
+                        </div>
+                        <div>
+                            <button class="btn btn-outline-primary btn-sm me-2" onclick="exportHistory()">
+                                <i class="fas fa-download me-1"></i>Export
+                            </button>
+                            <select class="form-select form-select-sm d-inline-block w-auto" id="filterType">
+                                <option value="all">All Transactions</option>
+                                <option value="earnings">Earnings Only</option>
+                                <option value="withdrawals">Withdrawals Only</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <div class="history-icon mb-2">
+                                    <i class="fas fa-plus-circle text-success"></i>
+                                </div>
+                                <h5 id="total-earnings-count">1</h5>
+                                <p class="text-muted mb-0">Total Earnings</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <div class="history-icon mb-2">
+                                    <i class="fas fa-minus-circle text-danger"></i>
+                                </div>
+                                <h5 id="total-withdrawals-count">0</h5>
+                                <p class="text-muted mb-0">Total Withdrawals</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <div class="history-icon mb-2">
+                                    <i class="fas fa-coins text-warning"></i>
+                                </div>
+                                <h5 id="total-earned-amount">1,000 FRW</h5>
+                                <p class="text-muted mb-0">Total Earned</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <div class="history-icon mb-2">
+                                    <i class="fas fa-money-bill-wave text-info"></i>
+                                </div>
+                                <h5 id="total-withdrawn-amount">0 FRW</h5>
+                                <p class="text-muted mb-0">Total Withdrawn</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">Transaction History</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Date & Time</th>
+                                        <th>Type</th>
+                                        <th>Description</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="history-table-body">
+                                    <!-- History will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="no-history" class="text-center text-muted py-4" style="display: none;">
+                            <i class="fas fa-history fa-3x mb-3 opacity-50"></i>
+                            <p>No transaction history found</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="dashboard.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (!currentUser) {
+                window.location.href = '../auth/login.html';
+                return;
+            }
+            
+            // Update balance
+            document.getElementById('user-balance').textContent = currentUser.balance.toLocaleString() + ' FRW';
+            
+            // Load history
+            loadTransactionHistory();
+            
+            // Filter change handler
+            document.getElementById('filterType').addEventListener('change', loadTransactionHistory);
+        });
+        
+        function loadTransactionHistory() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const filterType = document.getElementById('filterType').value;
+            const tableBody = document.getElementById('history-table-body');
+            const noHistory = document.getElementById('no-history');
+            
+            let activities = currentUser.activities || [];
+            
+            // Apply filter
+            if (filterType === 'earnings') {
+                activities = activities.filter(activity => activity.amount > 0);
+            } else if (filterType === 'withdrawals') {
+                activities = activities.filter(activity => activity.amount < 0);
+            }
+            
+            if (activities.length === 0) {
+                tableBody.innerHTML = '';
+                noHistory.style.display = 'block';
+                return;
+            }
+            
+            noHistory.style.display = 'none';
+            tableBody.innerHTML = '';
+            
+            activities.forEach(activity => {
+                const row = document.createElement('tr');
+                const date = new Date(activity.timestamp);
+                const isEarning = activity.amount > 0;
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="fw-bold">${date.toLocaleDateString()}</div>
+                        <small class="text-muted">${date.toLocaleTimeString()}</small>
+                    </td>
+                    <td>
+                        <span class="badge ${isEarning ? 'bg-success' : 'bg-danger'}">
+                            <i class="fas ${isEarning ? 'fa-plus' : 'fa-minus'} me-1"></i>
+                            ${isEarning ? 'Earning' : 'Withdrawal'}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <i class="fas ${getActivityIcon(activity.type)} me-2"></i>
+                            ${activity.description}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="fw-bold ${isEarning ? 'text-success' : 'text-danger'}">
+                            ${isEarning ? '+' : ''}${activity.amount.toLocaleString()} FRW
+                        </span>
+                    </td>
+                    <td>
+                        <span class="badge bg-success">Completed</span>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+            
+            // Update summary stats
+            updateSummaryStats();
+        }
+        
+        function updateSummaryStats() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            let totalEarnings = 0;
+            let totalWithdrawals = 0;
+            let earningsCount = 0;
+            let withdrawalsCount = 0;
+            
+            if (currentUser.activities) {
+                currentUser.activities.forEach(activity => {
+                    if (activity.amount > 0) {
+                        totalEarnings += activity.amount;
+                        earningsCount++;
+                    } else if (activity.amount < 0) {
+                        totalWithdrawals += Math.abs(activity.amount);
+                        withdrawalsCount++;
+                    }
+                });
+            }
+            
+            document.getElementById('total-earnings-count').textContent = earningsCount;
+            document.getElementById('total-withdrawals-count').textContent = withdrawalsCount;
+            document.getElementById('total-earned-amount').textContent = totalEarnings.toLocaleString() + ' FRW';
+            document.getElementById('total-withdrawn-amount').textContent = totalWithdrawals.toLocaleString() + ' FRW';
+        }
+        
+        function getActivityIcon(type) {
+            switch(type) {
+                case 'video': return 'fa-play-circle';
+                case 'social': return 'fa-thumbs-up';
+                case 'survey': return 'fa-clipboard-list';
+                case 'withdrawal': return 'fa-money-bill-wave';
+                case 'bonus': return 'fa-gift';
+                case 'referral': return 'fa-users';
+                default: return 'fa-circle';
+            }
+        }
+        
+        function exportHistory() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (!currentUser.activities || currentUser.activities.length === 0) {
+                alert('No transaction history to export');
+                return;
+            }
+            
+            // Prepare CSV data
+            let csvContent = 'Date,Time,Type,Description,Amount (FRW),Status\\n';
+            
+            currentUser.activities.forEach(activity => {
+                const date = new Date(activity.timestamp);
+                const type = activity.amount > 0 ? 'Earning' : 'Withdrawal';
+                const amount = activity.amount;
+                
+                csvContent += `${date.toLocaleDateString()},${date.toLocaleTimeString()},${type},"${activity.description}",${amount},Completed\\n`;
+            });
+            
+            // Download CSV
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `unguka_history_${new Date().toISOString().split('T')[0]}.csv`;
+            link.click();
+            window.URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>

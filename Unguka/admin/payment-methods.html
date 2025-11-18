@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Methods - UNGUKA Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="admin.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <nav class="navbar navbar-expand-lg navbar-dark admin-nav">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="dashboard.php">
+                <i class="fas fa-shield-alt me-2"></i>UNGUKA Admin
+            </a>
+            <div class="d-flex align-items-center">
+                <a href="dashboard.php" class="btn btn-outline-light btn-sm me-2">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                </a>
+                <div class="dropdown">
+                    <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-shield me-1"></i><span class="admin-name">Admin</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="adminLogout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-2 sidebar">
+                <div class="sidebar-content">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.php">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="users.html">
+                                <i class="fas fa-users me-2"></i>Users
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="tasks.html">
+                                <i class="fas fa-tasks me-2"></i>Tasks
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="withdrawals.html">
+                                <i class="fas fa-money-bill-wave me-2"></i>Withdrawals
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="payment-methods.html">
+                                <i class="fas fa-credit-card me-2"></i>Payment Methods
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="analytics.html">
+                                <i class="fas fa-chart-bar me-2"></i>Analytics
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html">
+                                <i class="fas fa-cog me-2"></i>Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-10 main-content">
+                <div class="page-header mb-4">
+                    <h4>Payment Method Verification</h4>
+                    <p class="text-muted">Review and verify user payment method submissions (500 FRW fee)</p>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card admin-stat-card">
+                            <div class="card-body text-center">
+                                <h4 id="pending-verifications">0</h4>
+                                <p class="text-muted mb-0">Pending Verifications</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card admin-stat-card">
+                            <div class="card-body text-center">
+                                <h4 id="verified-today">0</h4>
+                                <p class="text-muted mb-0">Verified Today</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card admin-stat-card">
+                            <div class="card-body text-center">
+                                <h4 id="total-fees">0 FRW</h4>
+                                <p class="text-muted mb-0">Total Fees Collected</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card admin-stat-card">
+                            <div class="card-body text-center">
+                                <h4 id="verification-rate">0%</h4>
+                                <p class="text-muted mb-0">Verification Rate</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">Payment Method Verification Requests</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>User</th>
+                                        <th>Payment Method</th>
+                                        <th>Amount Paid</th>
+                                        <th>Proof</th>
+                                        <th>Submitted</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="verification-requests-body">
+                                    <!-- Verification requests will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Proof Modal -->
+    <div class="modal fade" id="proofModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Payment Proof</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="proofImage" src="" alt="Payment Proof" class="img-fluid" style="max-height: 500px;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadVerificationRequests();
+            loadStats();
+        });
+        
+        function loadVerificationRequests() {
+            const requests = JSON.parse(localStorage.getItem('verificationRequests')) || [];
+            const tableBody = document.getElementById('verification-requests-body');
+            
+            if (requests.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No verification requests found</td></tr>';
+                return;
+            }
+            
+            requests.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            tableBody.innerHTML = requests.map(request => `
+                <tr>
+                    <td>
+                        <div class="fw-bold">${request.userName}</div>
+                        <small class="text-muted">${request.userEmail}</small>
+                    </td>
+                    <td>
+                        <span class="badge bg-info">${request.paymentMethod}</span><br>
+                        <small class="text-muted">${request.phoneNumber}</small>
+                    </td>
+                    <td><span class="fw-bold text-success">500 FRW</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary" onclick="viewProof('${request.proofImage}')">
+                            <i class="fas fa-image me-1"></i>View Proof
+                        </button>
+                    </td>
+                    <td>${new Date(request.timestamp).toLocaleDateString()}</td>
+                    <td>
+                        <span class="badge bg-${request.status === 'approved' ? 'success' : request.status === 'rejected' ? 'danger' : 'warning'}">
+                            ${request.status.charAt(0).toUpperCase() + request.status.slice(1)}
+                        </span>
+                    </td>
+                    <td>
+                        ${request.status === 'pending' ? `
+                            <button class="btn btn-sm btn-success me-1" onclick="approveVerification('${request.id}')">
+                                <i class="fas fa-check"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger" onclick="rejectVerification('${request.id}')">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        ` : '<span class="text-muted">Processed</span>'}
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function loadStats() {
+            const requests = JSON.parse(localStorage.getItem('verificationRequests')) || [];
+            const users = getAllUsers();
+            
+            const pending = requests.filter(r => r.status === 'pending').length;
+            const today = new Date().toDateString();
+            const verifiedToday = requests.filter(r => r.status === 'approved' && new Date(r.timestamp).toDateString() === today).length;
+            const totalFees = requests.filter(r => r.status === 'approved').length * 500;
+            const verificationRate = users.length > 0 ? ((users.filter(u => u.isVerified).length / users.length) * 100).toFixed(1) : 0;
+            
+            document.getElementById('pending-verifications').textContent = pending;
+            document.getElementById('verified-today').textContent = verifiedToday;
+            document.getElementById('total-fees').textContent = totalFees.toLocaleString() + ' FRW';
+            document.getElementById('verification-rate').textContent = verificationRate + '%';
+        }
+        
+        function viewProof(proofImage) {
+            document.getElementById('proofImage').src = proofImage;
+            const modal = new bootstrap.Modal(document.getElementById('proofModal'));
+            modal.show();
+        }
+        
+        function approveVerification(requestId) {
+            if (confirm('Approve this payment verification?')) {
+                updateVerificationStatus(requestId, 'approved');
+                alert('Payment verification approved successfully!');
+            }
+        }
+        
+        function rejectVerification(requestId) {
+            const reason = prompt('Enter rejection reason:');
+            if (reason) {
+                updateVerificationStatus(requestId, 'rejected', reason);
+                alert('Payment verification rejected.');
+            }
+        }
+        
+        function updateVerificationStatus(requestId, status, reason = null) {
+            const requests = JSON.parse(localStorage.getItem('verificationRequests')) || [];
+            const requestIndex = requests.findIndex(r => r.id === requestId);
+            
+            if (requestIndex !== -1) {
+                requests[requestIndex].status = status;
+                requests[requestIndex].processedAt = new Date().toISOString();
+                if (reason) requests[requestIndex].rejectionReason = reason;
+                
+                // If approved, verify the user
+                if (status === 'approved') {
+                    const userId = requests[requestIndex].userId;
+                    verifyUserPaymentMethod(userId);
+                }
+                
+                localStorage.setItem('verificationRequests', JSON.stringify(requests));
+                loadVerificationRequests();
+                loadStats();
+            }
+        }
+        
+        function verifyUserPaymentMethod(userId) {
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && key.startsWith('user_')) {
+                    try {
+                        const user = JSON.parse(localStorage.getItem(key));
+                        if (user.id === userId) {
+                            user.isVerified = true;
+                            localStorage.setItem(key, JSON.stringify(user));
+                            break;
+                        }
+                    } catch (e) {}
+                }
+            }
+        }
+    </script>
+</body>
+</html>

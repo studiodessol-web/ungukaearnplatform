@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - UNGUKA</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="dashboard.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <!-- Live Notifications -->
+    <div id="withdrawal-notifications" class="withdrawal-notifications-top"></div>
+    
+    <!-- Top Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark dashboard-nav">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold brand-logo" href="../index.html">
+                <i class="fas fa-coins me-2 brand-icon"></i>
+                <span class="brand-text">UNGUKA</span>
+            </a>
+            
+            <div class="d-flex align-items-center navbar-right">
+                <!-- Live Stats -->
+                <div class="live-stats me-4 d-none d-lg-flex">
+                    <div class="stat-item me-3">
+                        <i class="fas fa-users text-success me-1"></i>
+                        <small class="text-light">Online: <span id="online-users-nav" class="fw-bold">2,847</span></small>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-clock text-warning me-1"></i>
+                        <small class="text-light">Time: <span id="current-time" class="fw-bold"></span></small>
+                    </div>
+                </div>
+                
+                <!-- Balance Display -->
+                <div class="balance-display me-3 d-none d-md-block">
+                    <div class="balance-card">
+                        <i class="fas fa-wallet me-2"></i>
+                        <span class="balance-amount" id="user-balance">1,000 FRW</span>
+                        <div class="balance-pulse"></div>
+                    </div>
+                </div>
+                
+                <!-- Notifications -->
+                <div class="notification-bell me-3">
+                    <button class="btn btn-outline-light btn-sm position-relative" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-bell"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notification-count">
+                            3
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end notification-dropdown" id="notification-dropdown">
+                        <li class="dropdown-header">Recent Notifications</li>
+                        <div id="notification-list">
+                            <!-- Notifications will be loaded dynamically -->
+                        </div>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-center" href="notifications.html">View All</a></li>
+                    </ul>
+                </div>
+                
+                <!-- User Dropdown -->
+                <div class="dropdown user-dropdown">
+                    <button class="btn user-profile-btn" type="button" data-bs-toggle="dropdown">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="user-info d-none d-md-block">
+                            <div class="user-name" id="user-name">Uwimana Jean</div>
+                            <div class="user-status">Premium Member</div>
+                        </div>
+                        <i class="fas fa-chevron-down ms-2"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end user-dropdown-menu">
+                        <li class="dropdown-header">
+                            <div class="user-header">
+                                <div class="user-avatar-large">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div>
+                                    <div class="fw-bold" id="dropdown-user-name">Uwimana Jean</div>
+                                    <small class="text-muted" id="user-email">uwimana@example.com</small>
+                                </div>
+                            </div>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="profile.html">
+                            <i class="fas fa-user me-2"></i>My Profile
+                        </a></li>
+                        <li><a class="dropdown-item" href="wallet.html">
+                            <i class="fas fa-wallet me-2"></i>Wallet
+                            <span class="badge bg-success ms-auto" id="dropdown-balance">1,000 FRW</span>
+                        </a></li>
+                        <li><a class="dropdown-item" href="earnings.html">
+                            <i class="fas fa-chart-line me-2"></i>Earnings Report
+                        </a></li>
+                        <li><a class="dropdown-item" href="settings.html">
+                            <i class="fas fa-cog me-2"></i>Settings
+                        </a></li>
+                        <li><a class="dropdown-item" href="support.html">
+                            <i class="fas fa-question-circle me-2"></i>Help & Support
+                        </a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="../index.html" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 col-xl-2 sidebar">
+                <div class="sidebar-content">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#dashboard">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="tasks.html">
+                                <i class="fas fa-tasks me-2"></i>Tasks
+                                <span class="badge bg-warning ms-auto">12</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="withdraw.html">
+                                <i class="fas fa-money-bill-wave me-2"></i>Withdraw
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="referrals.html">
+                                <i class="fas fa-users me-2"></i>Referrals
+                                <span class="badge bg-success ms-auto">8</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="history.html">
+                                <i class="fas fa-history me-2"></i>History
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-9 col-xl-10 main-content">
+                <!-- Welcome Section -->
+                <div class="welcome-section mb-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h4 class="mb-1">Welcome back, <span id="welcome-name">Uwimana Jean</span>! 👋</h4>
+                            <p class="text-muted mb-0">Ready to earn more today? You have 12 new tasks available.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <div class="online-status">
+                                <i class="fas fa-circle text-success me-1"></i>
+                                <small>Online: <span id="online-count">2,847</span> users</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-primary">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h5 class="counter balance-counter">0</h5>
+                                <p>Total Balance (FRW)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-success">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h5 class="counter today-earnings-counter">0</h5>
+                                <p>Today's Earnings (FRW)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-warning">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h5 class="counter tasks-counter">0</h5>
+                                <p>Tasks Completed</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mb-3">
+                        <div class="stat-card">
+                            <div class="stat-icon bg-info">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h5 class="counter referrals-counter">0</h5>
+                                <p>Referrals</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="row mb-4">
+                    <div class="col-md-8">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Earn</h6>
+                                <span class="badge bg-success">Available Now</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <div class="quick-task-card" onclick="startTask('video')">
+                                            <div class="task-icon">
+                                                <i class="fas fa-play-circle"></i>
+                                            </div>
+                                            <h6>Watch Videos</h6>
+                                            <p class="text-success">+250-500 FRW</p>
+                                            <span class="badge bg-primary">8 available</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="quick-task-card" onclick="startTask('social')">
+                                            <div class="task-icon">
+                                                <i class="fas fa-thumbs-up"></i>
+                                            </div>
+                                            <h6>Social Tasks</h6>
+                                            <p class="text-success">+150-300 FRW</p>
+                                            <span class="badge bg-primary">4 available</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="quick-task-card" onclick="startTask('survey')">
+                                            <div class="task-icon">
+                                                <i class="fas fa-clipboard-list"></i>
+                                            </div>
+                                            <h6>Surveys</h6>
+                                            <p class="text-success">+500-1000 FRW</p>
+                                            <span class="badge bg-warning">Premium</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0"><i class="fas fa-money-bill-wave me-2"></i>Quick Withdraw</h6>
+                            </div>
+                            <div class="card-body text-center">
+                                <div class="withdraw-balance mb-3">
+                                    <h4 class="text-success">63,750 FRW</h4>
+                                    <small class="text-muted">Available Balance</small>
+                                </div>
+                                <button class="btn btn-success btn-sm w-100 mb-2" onclick="quickWithdraw()">
+                                    <i class="fas fa-mobile-alt me-1"></i>Mobile Money
+                                </button>
+                                <button class="btn btn-outline-primary btn-sm w-100">
+                                    <i class="fas fa-university me-1"></i>Bank Transfer
+                                </button>
+                                <small class="text-muted d-block mt-2">Min: 5,000 FRW</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity & Live Feed -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h6 class="mb-0"><i class="fas fa-history me-2"></i>Recent Activity</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="activity-list" id="activity-list">
+                                    <!-- Activities will be loaded dynamically -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0"><i class="fas fa-broadcast-tower me-2"></i>Live Earnings</h6>
+                                <span class="badge bg-success pulse">Live</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="live-feed" id="live-earnings-feed">
+                                    <div class="live-item">
+                                        <strong>Mukamana Sarah</strong> earned <span class="text-success">+450 FRW</span>
+                                        <small class="text-muted d-block">Video task • Just now</small>
+                                    </div>
+                                    <div class="live-item">
+                                        <strong>Niyonzima Eric</strong> withdrew <span class="text-primary">15,000 FRW</span>
+                                        <small class="text-muted d-block">Mobile Money • 1 min ago</small>
+                                    </div>
+                                    <div class="live-item">
+                                        <strong>Uwase Grace</strong> earned <span class="text-success">+800 FRW</span>
+                                        <small class="text-muted d-block">Survey • 2 min ago</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Withdraw Modal -->
+    <div class="modal fade" id="withdrawModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-money-bill-wave me-2"></i>Quick Withdraw</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-3">
+                        <h4 class="text-success">63,750 FRW</h4>
+                        <small class="text-muted">Available Balance</small>
+                    </div>
+                    <form id="withdrawForm">
+                        <div class="mb-3">
+                            <label class="form-label">Amount (FRW)</label>
+                            <input type="number" class="form-control" min="5000" max="63750" placeholder="Enter amount">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Mobile Money Number</label>
+                            <input type="tel" class="form-control" placeholder="078XXXXXXX">
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="fas fa-paper-plane me-1"></i>Send Withdrawal Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

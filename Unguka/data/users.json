@@ -1,0 +1,58 @@
+[
+    {
+        "id": "user_1763472954299_v59pb1fge",
+        "name": "Mucyo Clebere",
+        "firstName": "Mucyo",
+        "lastName": "Clebere",
+        "email": "admin@school.com",
+        "phone": "+250791291980",
+        "country": "RW",
+        "joinDate": "2025-11-18T13:35:54.299Z",
+        "balance": 1000,
+        "totalEarned": 1000,
+        "todayEarnings": 1000,
+        "tasksCompleted": 1,
+        "taskEarnings": 0,
+        "referrals": 0,
+        "referralCode": "4YURT9CH",
+        "isActive": true,
+        "isVerified": false,
+        "isBanned": false,
+        "activities": [
+            {
+                "type": "bonus",
+                "description": "Registration bonus",
+                "amount": 1000,
+                "timestamp": "2025-11-18T13:35:54.301Z"
+            }
+        ]
+    },
+    {
+        "id": "user_1763473907893_f89em8xx1",
+        "name": "Mucyo Cleber",
+        "firstName": "Mucyo",
+        "lastName": "Cleber",
+        "email": "mucyoclebere@gmail.com",
+        "phone": "+250791291980",
+        "country": "RW",
+        "joinDate": "2025-11-18T13:51:47.893Z",
+        "balance": 1000,
+        "totalEarned": 1000,
+        "todayEarnings": 1000,
+        "tasksCompleted": 1,
+        "taskEarnings": 0,
+        "referrals": 0,
+        "referralCode": "VJYM3BS5",
+        "isActive": true,
+        "isVerified": false,
+        "isBanned": false,
+        "activities": [
+            {
+                "type": "bonus",
+                "description": "Registration bonus",
+                "amount": 1000,
+                "timestamp": "2025-11-18T13:51:47.894Z"
+            }
+        ]
+    }
+]

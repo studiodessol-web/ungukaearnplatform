@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users Management - UNGUKA Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="../assets/css/style.css" rel="stylesheet">
+    <link href="admin.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Top Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark admin-nav">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="dashboard.php">
+                <i class="fas fa-shield-alt me-2"></i>UNGUKA Admin
+            </a>
+            <div class="d-flex align-items-center">
+                <a href="dashboard.php" class="btn btn-outline-light btn-sm me-2">
+                    <i class="fas fa-arrow-left me-1"></i>Back to Dashboard
+                </a>
+                <div class="dropdown">
+                    <button class="btn btn-outline-light btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-shield me-1"></i><span class="admin-name">Admin</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#" onclick="adminLogout()"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-2 sidebar">
+                <div class="sidebar-content">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="dashboard.php">
+                                <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="users.html">
+                                <i class="fas fa-users me-2"></i>Users
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="tasks.html">
+                                <i class="fas fa-tasks me-2"></i>Tasks
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="withdrawals.html">
+                                <i class="fas fa-money-bill-wave me-2"></i>Withdrawals
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-10 main-content">
+                <div class="page-header mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h4>Users Management</h4>
+                            <p class="text-muted">Manage all platform users</p>
+                        </div>
+                        <div>
+                            <button class="btn btn-success me-2" onclick="exportUsers()">
+                                <i class="fas fa-download me-1"></i>Export
+                            </button>
+                            <button class="btn btn-primary" onclick="addUser()">
+                                <i class="fas fa-plus me-1"></i>Add User
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Stats -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="card admin-stat-card">
+                            <div class="card-body text-center">
+                                <h4 id="total-users-count">0</h4>
+                                <p class="text-muted mb-0">Total Users</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card admin-stat-card">
+                            <div class="card-body text-center">
+                                <h4 id="active-users-count">0</h4>
+                                <p class="text-muted mb-0">Active Users</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card admin-stat-card">
+                            <div class="card-body text-center">
+                                <h4 id="new-users-today">0</h4>
+                                <p class="text-muted mb-0">New Today</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="card admin-stat-card">
+                            <div class="card-body text-center">
+                                <h4 id="total-earnings">0 FRW</h4>
+                                <p class="text-muted mb-0">Total Earnings</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row g-2">
+                            <div class="col-12 col-md-6">
+                                <div class="input-group">
+                                    <input type="text" class="form-control" placeholder="Search users..." id="userSearch" onkeyup="searchUsers()">
+                                    <button class="btn btn-outline-secondary" onclick="searchUsers()">
+                                        <i class="fas fa-search"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <select class="form-control" id="statusFilter" onchange="filterUsers()">
+                                    <option value="all">All Status</option>
+                                    <option value="verified">Verified</option>
+                                    <option value="unverified">Unverified</option>
+                                    <option value="banned">Banned</option>
+                                </select>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="dropdown">
+                                    <button class="btn btn-outline-secondary dropdown-toggle w-100" type="button" data-bs-toggle="dropdown">
+                                        <i class="fas fa-cog"></i><span class="d-none d-md-inline ms-1">Actions</span>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#" onclick="exportUsers()"><i class="fas fa-download me-2"></i>Export Users</a></li>
+                                        <li><a class="dropdown-item" href="#" data-bs-toggle="modal" data-bs-target="#verificationModal"><i class="fas fa-shield-check me-2"></i>Verify User</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users Table -->
+                <div class="card">
+                    <div class="card-header">
+                        <h6 class="mb-0">All Users</h6>
+                    </div>
+                    <div class="card-body">
+                        <!-- Mobile Cards View -->
+                        <div class="d-block d-md-none" id="mobile-users-view">
+                            <!-- Mobile user cards will be loaded here -->
+                        </div>
+                        
+                        <!-- Desktop Table View -->
+                        <div class="d-none d-md-block">
+                            <div class="table-responsive">
+                                <table class="table admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>User</th>
+                                            <th>Balance</th>
+                                            <th>Tasks</th>
+                                            <th>Verification</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="users-table-body">
+                                        <!-- Users will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Details Modal -->
+    <div class="modal fade" id="userDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">User Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="userDetailsContent">
+                    <!-- User details will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Verification Modal -->
+    <div class="modal fade" id="verificationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">User Verification</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Users must pay 500 FRW verification fee to verify their payment method
+                    </div>
+                    <form id="verificationForm">
+                        <div class="mb-3">
+                            <label class="form-label">Select User to Verify</label>
+                            <select class="form-control" id="userToVerify" required>
+                                <option value="">Choose user...</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Payment Method</label>
+                            <select class="form-control" required>
+                                <option value="momo">Mobile Money</option>
+                                <option value="bank">Bank Transfer</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Transaction ID</label>
+                            <input type="text" class="form-control" placeholder="Enter transaction ID" required>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Verify User (500 FRW Fee)</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/app.js"></script>
+    <script src="admin.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUsersData();
+            loadUnverifiedUsers();
+            
+            // Handle verification form
+            document.getElementById('verificationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const userId = document.getElementById('userToVerify').value;
+                if (userId) {
+                    processVerification(userId);
+                }
+            });
+        });
+        
+        function loadUnverifiedUsers() {
+            const users = getAllUsers();
+            const select = document.getElementById('userToVerify');
+            const unverifiedUsers = users.filter(user => !user.isVerified);
+            
+            select.innerHTML = '<option value="">Choose user...</option>';
+            unverifiedUsers.forEach(user => {
+                select.innerHTML += `<option value="${user.id}">${user.name} (${user.email})</option>`;
+            });
+        }
+        
+        function processVerification(userId) {
+            const users = getAllUsers();
+            let userFound = false;
+            
+            // Update user in localStorage
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && key.startsWith('user_')) {
+                    try {
+                        const user = JSON.parse(localStorage.getItem(key));
+                        if (user.id === userId) {
+                            user.isVerified = true;
+                            user.balance -= 500; // Deduct verification fee
+                            
+                            // Add verification activity
+                            if (!user.activities) user.activities = [];
+                            user.activities.unshift({
+                                type: 'verification',
+                                description: 'Account verification fee',
+                                amount: -500,
+                                timestamp: new Date().toISOString()
+                            });
+                            
+                            localStorage.setItem(key, JSON.stringify(user));
+                            userFound = true;
+                            break;
+                        }
+                    } catch (e) {}
+                }
+            }
+            
+            if (userFound) {
+                alert('User verified successfully! 500 FRW verification fee deducted.');
+                const modal = bootstrap.Modal.getInstance(document.getElementById('verificationModal'));
+                modal.hide();
+                loadUsersData();
+                loadUnverifiedUsers();
+            }
+        }
+        
+        function verifyUser(userId) {
+            document.getElementById('userToVerify').value = userId;
+            const modal = new bootstrap.Modal(document.getElementById('verificationModal'));
+            modal.show();
+        }
+        
+        function banUser(userId) {
+            if (confirm('Are you sure you want to ban this user?')) {
+                updateUserStatus(userId, 'ban');
+            }
+        }
+        
+        function unbanUser(userId) {
+            if (confirm('Are you sure you want to unban this user?')) {
+                updateUserStatus(userId, 'unban');
+            }
+        }
+        
+        function updateUserStatus(userId, action) {
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key && key.startsWith('user_')) {
+                    try {
+                        const user = JSON.parse(localStorage.getItem(key));
+                        if (user.id === userId) {
+                            user.isBanned = action === 'ban';
+                            localStorage.setItem(key, JSON.stringify(user));
+                            alert(`User ${action === 'ban' ? 'banned' : 'unbanned'} successfully`);
+                            loadUsersData();
+                            return;
+                        }
+                    } catch (e) {}
+                }
+            }
+        }
+        
+        function loadUsersData() {
+            getAllUsers().then(users => {
+            const tableBody = document.getElementById('users-table-body');
+            
+            // Update stats with real data
+            const totalUsers = users.length;
+            const activeUsers = users.filter(u => !u.isBanned).length;
+            const today = new Date().toDateString();
+            const newUsersToday = users.filter(u => {
+                const joinDate = new Date(u.joinDate);
+                return joinDate.toDateString() === today;
+            }).length;
+            const totalEarnings = users.reduce((sum, user) => sum + (user.totalEarned || 0), 0);
+            
+            document.getElementById('total-users-count').textContent = totalUsers;
+            document.getElementById('active-users-count').textContent = activeUsers;
+            document.getElementById('new-users-today').textContent = newUsersToday;
+            document.getElementById('total-earnings').textContent = totalEarnings.toLocaleString() + ' FRW';
+            
+            // Load users table and mobile cards
+            tableBody.innerHTML = '';
+            const mobileContainer = document.getElementById('mobile-users-view');
+            mobileContainer.innerHTML = '';
+            
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                const joinDate = new Date(user.joinDate).toLocaleDateString();
+                
+                row.innerHTML = `
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="user-avatar me-2">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold">${user.name || 'N/A'}</div>
+                                <small class="text-muted">${user.email || 'N/A'}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td><span class="fw-bold text-success">${(user.balance || 0).toLocaleString()} FRW</span></td>
+                    <td>${user.tasksCompleted || 0}</td>
+                    <td><span class="badge bg-${user.isVerified ? 'success' : 'warning'}">${user.isVerified ? 'Verified' : 'Unverified'}</span></td>
+                    <td><span class="badge bg-${user.isBanned ? 'danger' : 'success'}">${user.isBanned ? 'Banned' : 'Active'}</span></td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <button class="btn btn-sm btn-info" onclick="viewUser('${user.id}')" title="View">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            ${!user.isVerified ? `<button class="btn btn-sm btn-success" onclick="verifyUser('${user.id}')" title="Verify"><i class="fas fa-shield-check"></i></button>` : ''}
+                            <button class="btn btn-sm btn-${user.isBanned ? 'success' : 'danger'}" onclick="${user.isBanned ? 'unbanUser' : 'banUser'}('${user.id}')" title="${user.isBanned ? 'Unban' : 'Ban'}">
+                                <i class="fas fa-${user.isBanned ? 'check' : 'ban'}"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                
+                // Create mobile card
+                const mobileCard = document.createElement('div');
+                mobileCard.className = 'card mb-3';
+                mobileCard.innerHTML = `
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h6 class="card-title mb-1">${user.name || 'N/A'}</h6>
+                                <small class="text-muted">${user.email || 'N/A'}</small>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-${user.isVerified ? 'success' : 'warning'} mb-1">${user.isVerified ? 'Verified' : 'Unverified'}</span><br>
+                                <span class="badge bg-${user.isBanned ? 'danger' : 'success'}">${user.isBanned ? 'Banned' : 'Active'}</span>
+                            </div>
+                        </div>
+                        <div class="row text-center mb-3">
+                            <div class="col-4">
+                                <div class="fw-bold text-success">${(user.balance || 0).toLocaleString()}</div>
+                                <small class="text-muted">Balance (FRW)</small>
+                            </div>
+                            <div class="col-4">
+                                <div class="fw-bold">${user.tasksCompleted || 0}</div>
+                                <small class="text-muted">Tasks</small>
+                            </div>
+                            <div class="col-4">
+                                <div class="fw-bold">${joinDate}</div>
+                                <small class="text-muted">Joined</small>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-info flex-fill" onclick="viewUser('${user.id}')">
+                                <i class="fas fa-eye me-1"></i>View
+                            </button>
+                            ${!user.isVerified ? `<button class="btn btn-sm btn-success flex-fill" onclick="verifyUser('${user.id}')"><i class="fas fa-shield-check me-1"></i>Verify</button>` : ''}
+                            <button class="btn btn-sm btn-${user.isBanned ? 'success' : 'danger'} flex-fill" onclick="${user.isBanned ? 'unbanUser' : 'banUser'}('${user.id}')">
+                                <i class="fas fa-${user.isBanned ? 'check' : 'ban'} me-1"></i>${user.isBanned ? 'Unban' : 'Ban'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                mobileContainer.appendChild(mobileCard);
+                    
+                    tableBody.appendChild(row);
+                });
+            }).catch(e => {
+                console.error('Failed to load users:', e);
+            });
+        }
+        
+        function viewUser(userId) {
+            const users = getAllUsers();
+            const user = users.find(u => u.id === userId);
+            
+            if (user) {
+                const modalContent = document.getElementById('userDetailsContent');
+                modalContent.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Personal Information</h6>
+                            <p><strong>Name:</strong> ${user.name || 'N/A'}</p>
+                            <p><strong>Email:</strong> ${user.email || 'N/A'}</p>
+                            <p><strong>Phone:</strong> ${user.phone || 'N/A'}</p>
+                            <p><strong>Country:</strong> ${user.country || 'N/A'}</p>
+                            <p><strong>Join Date:</strong> ${new Date(user.joinDate).toLocaleDateString()}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Account Statistics</h6>
+                            <p><strong>Balance:</strong> ${(user.balance || 0).toLocaleString()} FRW</p>
+                            <p><strong>Total Earned:</strong> ${(user.totalEarned || 0).toLocaleString()} FRW</p>
+                            <p><strong>Tasks Completed:</strong> ${user.tasksCompleted || 0}</p>
+                            <p><strong>Referrals:</strong> ${user.referrals || 0}</p>
+                            <p><strong>Referral Code:</strong> ${user.referralCode || 'N/A'}</p>
+                            <p><strong>Verification Status:</strong> <span class="badge bg-${user.isVerified ? 'success' : 'warning'}">${user.isVerified ? 'Verified' : 'Unverified'}</span></p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <h6>Recent Activities</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Activity</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${user.activities ? user.activities.slice(0, 5).map(activity => `
+                                        <tr>
+                                            <td>${new Date(activity.timestamp).toLocaleDateString()}</td>
+                                            <td>${activity.description}</td>
+                                            <td class="${activity.amount > 0 ? 'text-success' : 'text-danger'}">
+                                                ${activity.amount > 0 ? '+' : ''}${activity.amount} FRW
+                                            </td>
+                                        </tr>
+                                    `).join('') : '<tr><td colspan="3">No activities found</td></tr>'}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+                
+                const modal = new bootstrap.Modal(document.getElementById('userDetailsModal'));
+                modal.show();
+            }
+        }
+        
+        function searchUsers() {
+            const query = document.getElementById('userSearch').value.toLowerCase();
+            const rows = document.querySelectorAll('#users-table-body tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        }
+        
+        function filterUsers() {
+            const filter = document.getElementById('statusFilter').value;
+            const rows = document.querySelectorAll('#users-table-body tr');
+            
+            rows.forEach(row => {
+                const verificationBadge = row.querySelector('td:nth-child(6) .badge');
+                const statusBadge = row.querySelector('td:nth-child(7) .badge');
+                
+                let show = true;
+                if (filter === 'verified' && !verificationBadge.textContent.includes('Verified')) show = false;
+                if (filter === 'unverified' && !verificationBadge.textContent.includes('Unverified')) show = false;
+                if (filter === 'banned' && !statusBadge.textContent.includes('Banned')) show = false;
+                
+                row.style.display = show ? '' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
